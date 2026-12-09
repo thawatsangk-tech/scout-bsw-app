@@ -397,7 +397,7 @@ select {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .card {
@@ -408,8 +408,13 @@ select {
   box-shadow: var(--shadow-sm);
 }
 
-.card + .card {
-  margin-top: 18px;
+code {
+  background: var(--surface-muted);
+  color: var(--maroon-800);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.86em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .card-head {
