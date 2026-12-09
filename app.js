@@ -3,8 +3,9 @@
  * Zero secrets / Zero PII — ติดต่อฐานข้อมูลกลางผ่าน Google Apps Script API (/exec)
  */
 
-// ใส่ลิงก์ Web App (/exec) ของโปรเจกต์ scout-bsw-gas ที่นี่เมื่อยืนยัน URL สาธารณะแล้ว
-const DEFAULT_GAS_API_URL = '';
+// ลิงก์ Web App (/exec) ของโปรเจกต์ scout-bsw-gas (รูปแบบมาตรฐานไม่มี /a/macros/... เพื่อรองรับผู้ใช้ทุกคน)
+const DEFAULT_GAS_API_URL =
+  'https://script.google.com/macros/s/AKfycbxAQw9fWLu2QgpQDnTcu7c62GmQUGlca03RQyGi0c9ZDxbmdDx0ZBOhnvedISBAQYjKaQ/exec';
 const API_STORAGE_KEY = 'scout_bsw_gas_api_url';
 
 const SYLLABUS_M1 = [
@@ -228,17 +229,24 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function isValidGasExecUrl(url) {
-  return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/i.test(
-    String(url || '').trim()
+function normalizeGasExecUrl(url) {
+  const cleaned = String(url || '').trim().split('?')[0].split('#')[0];
+  const m = cleaned.match(
+    /^https:\/\/script\.google\.com\/(?:a\/macros\/[^/]+\/|macros\/)s\/([A-Za-z0-9_-]+)\/exec$/i
   );
+  if (!m) return '';
+  return 'https://script.google.com/macros/s/' + m[1] + '/exec';
+}
+
+function isValidGasExecUrl(url) {
+  return Boolean(normalizeGasExecUrl(url));
 }
 
 function resolveInitialApiUrl() {
   try {
     const params = new URLSearchParams(window.location.search);
-    const fromQuery = (params.get('api') || '').trim();
-    if (isValidGasExecUrl(fromQuery)) {
+    const fromQuery = normalizeGasExecUrl(params.get('api') || '');
+    if (fromQuery) {
       localStorage.setItem(API_STORAGE_KEY, fromQuery);
       return fromQuery;
     }
@@ -246,13 +254,14 @@ function resolveInitialApiUrl() {
     // ignore URLSearchParams errors
   }
 
-  if (isValidGasExecUrl(DEFAULT_GAS_API_URL)) {
-    return DEFAULT_GAS_API_URL.trim();
+  const defUrl = normalizeGasExecUrl(DEFAULT_GAS_API_URL);
+  if (defUrl) {
+    return defUrl;
   }
 
   try {
-    const saved = (localStorage.getItem(API_STORAGE_KEY) || '').trim();
-    if (isValidGasExecUrl(saved)) return saved;
+    const saved = normalizeGasExecUrl(localStorage.getItem(API_STORAGE_KEY) || '');
+    if (saved) return saved;
   } catch (e) {
     // ignore storage errors
   }
@@ -296,7 +305,11 @@ function callServer(action, payload) {
     })
       .then(function (resp) {
         if (!resp.ok) {
-          throw new Error('เซิร์ฟเวอร์ตอบกลับ HTTP ' + resp.status);
+          throw new Error(
+            'เซิร์ฟเวอร์ตอบกลับ HTTP ' +
+              resp.status +
+              ' (กรุณาตั้งค่า Who has access ใน Apps Script เป็น ทุกคน / Anyone)'
+          );
         }
         return resp.text();
       })
@@ -304,7 +317,9 @@ function callServer(action, payload) {
         try {
           resolve(JSON.parse(txt));
         } catch (err) {
-          throw new Error('ไม่สามารถอ่านผลลัพธ์ JSON จาก Apps Script ได้ (ตรวจสอบสิทธิ์ Anyone)');
+          throw new Error(
+            'Apps Script ขอให้ล็อกอิน — กรุณาตั้งค่า Who has access เป็น ทุกคน (Anyone) ด้วยบัญชี @gmail.com'
+          );
         }
       })
       .catch(function (err) {
@@ -329,7 +344,7 @@ function renderCloudStatus(res, errorMsg) {
   if (errorMsg) {
     setHeaderBadge(
       state.apiUrl ? 'is-error' : 'is-offline',
-      state.apiUrl ? 'เชื่อมต่อไม่สำเร็จ' : 'รอตั้งค่าลิงก์ /exec'
+      state.apiUrl ? 'รอเปิดสิทธิ์ Anyone' : 'รอตั้งค่าลิงก์ /exec'
     );
     container.innerHTML =
       '<div class="info-row"><span class="info-key">สถานะคลาวด์</span><span class="info-val ' +
@@ -344,7 +359,11 @@ function renderCloudStatus(res, errorMsg) {
 
   setHeaderBadge('is-online', 'คลาวด์ออนไลน์');
   const db = res.database || {};
+  const ps = res.programSummary || {};
   const tabs = Array.isArray(db.tabs) ? db.tabs.join(', ') : '-';
+  const countLine = ps.m1Students
+    ? ps.m1Students + ' คน (ลูกเสือ ' + ps.m1Scouts + ' / เนตรนารี ' + ps.m1Guides + ')'
+    : '-';
   container.innerHTML =
     '<div class="info-row"><span class="info-key">สถานะคลาวด์</span><span class="info-val ok">เชื่อมต่อ Apps Script สำเร็จ ✓</span></div>' +
     '<div class="info-row"><span class="info-key">เวอร์ชัน Backend</span><span class="info-val">' +
@@ -355,6 +374,9 @@ function renderCloudStatus(res, errorMsg) {
     ' (' +
     escapeHtml(String(db.sheetCount || res.sheetCount || 0)) +
     ' แท็บ)</span></div>' +
+    '<div class="info-row"><span class="info-key">ยอดนักเรียน ม.1 (สด)</span><span class="info-val ok">' +
+    escapeHtml(countLine) +
+    '</span></div>' +
     '<div class="info-row"><span class="info-key">รายชื่อแท็บ</span><span class="info-val">' +
     escapeHtml(tabs) +
     '</span></div>' +
@@ -555,15 +577,16 @@ function initApp() {
   if (apiForm) {
     apiForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      const val = (apiInput ? apiInput.value : '').trim();
-      if (!isValidGasExecUrl(val)) {
+      const val = normalizeGasExecUrl(apiInput ? apiInput.value : '');
+      if (!val) {
         renderCloudStatus(
           null,
-          'รูปแบบ URL ไม่ถูกต้อง ต้องเป็น https://script.google.com/macros/s/.../exec'
+          'รูปแบบ URL ไม่ถูกต้อง ต้องเป็นลิงก์ Apps Script ที่ลงท้ายด้วย /exec'
         );
         return;
       }
       state.apiUrl = val;
+      if (apiInput) apiInput.value = val;
       try {
         localStorage.setItem(API_STORAGE_KEY, val);
       } catch (err) {
