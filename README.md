@@ -1,2 +1,16 @@
-# scout-bsw-app
-Public frontend (GitHub Pages) for Scout &amp; Girl Guide Activity System — Bang Sawan Wittayakhom School (zero secrets/PII, universal multi-browser access)
+# กิจกรรมลูกเสือ–เนตรนารี — โรงเรียนบางสวรรค์วิทยาคม (Public Frontend)
+
+หน้าเว็บสาธารณะ (GitHub Pages) สำหรับระบบสารสนเทศกิจกรรมลูกเสือ–เนตรนารี โรงเรียนบางสวรรค์วิทยาคม  
+ออกแบบให้รองรับการใช้งานข้ามเบราว์เซอร์ทุกอุปกรณ์ (Safari, Chrome หลายบัญชี, LINE, มือถือ) โดยเชื่อมต่อ API ฝั่งหลังบ้านผ่าน Google Apps Script (`/exec`)
+
+## มาตรฐานความปลอดภัยข้อมูล (PDPA)
+
+- Repository นี้เป็น **Public** สำหรับให้บริการหน้าเว็บสาธารณะเท่านั้น (**Frontend Only**)
+- **ไม่มี** รายชื่อนักเรียน, รหัสนักเรียน, ข้อมูลส่วนบุคคล, รหัสผ่าน, เฉลยข้อสอบ หรือ Token ลับใด ๆ
+- ฐานข้อมูล Google Sheet (`ข้อมูลลูกเสือ`) และโค้ด Backend (`scout-bsw-gas`) แยกเก็บในระบบ **Private / Restricted** ทั้งหมด
+
+## ไฟล์ในโปรเจกต์
+
+- `index.html` — หน้าเว็บสาธารณะหลัก (ภาพรวม, หลักสูตร 20 สัปดาห์ ม.1, เกณฑ์ ผ/มผ + เครื่องคำนวณเวลาเรียน, พอร์ทัลเชื่อมคลาวด์)
+- `styles.css` — Design System ธีมลูกเสือสามัญรุ่นใหญ่ (เลือดหมู–เขียวไพร–ทอง–กระดาษกากี)
+- `app.js` — Universal Transport (`fetch` + `credentials: 'omit'`) และฟังก์ชันโต้ตอบหน้าเว็บ

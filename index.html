@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6e1d2a" />
+  <meta
+    name="description"
+    content="ระบบสารสนเทศและหน้าเว็บสาธารณะกิจกรรมลูกเสือ-เนตรนารี สามัญรุ่นใหญ่ โรงเรียนบางสวรรค์วิทยาคม หลักสูตร 20 สัปดาห์ เกณฑ์การประเมิน ผ/มผ และช่องทางเชื่อมต่อระบบคลาวด์"
+  />
+  <title>กิจกรรมลูกเสือ–เนตรนารี | โรงเรียนบางสวรรค์วิทยาคม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c1.8 2.8 2.5 5.4 2 8.2 2.4-1.5 4.9-1.4 6.5.2 1.3 1.3 1.2 3.4-.3 4.6-1.4 1.1-3.5 1-5.2-.1-.1 2.4-.9 4.5-3 7.1-2.1-2.6-2.9-4.7-3-7.1-1.7 1.1-3.8 1.2-5.2.1-1.5-1.2-1.6-3.3-.3-4.6 1.6-1.6 4.1-1.7 6.5-.2-.5-2.8.2-5.4 2-8.2z" />
+            <path d="M6.5 16.5h11" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">กิจกรรมลูกเสือ–เนตรนารี</div>
+          <div class="brand-sub">โรงเรียนบางสวรรค์วิทยาคม • ภาคเรียนที่ 2 ปีการศึกษา 2569</div>
+        </div>
+      </div>
+
+      <div id="headerStatusBadge" class="header-status" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="headerStatusText">กำลังตรวจสอบ...</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="เมนูหลัก">
+    <div class="nav-inner" role="tablist">
+      <button id="tab-overview" class="nav-tab active" role="tab" aria-selected="true" data-view="overview">
+        ภาพรวมระบบ
+      </button>
+      <button id="tab-syllabus" class="nav-tab" role="tab" aria-selected="false" data-view="syllabus">
+        หลักสูตร 20 สัปดาห์ (ม.1)
+      </button>
+      <button id="tab-criteria" class="nav-tab" role="tab" aria-selected="false" data-view="criteria">
+        เกณฑ์ ผ/มผ &amp; คำนวณเวลาเรียน
+      </button>
+      <button id="tab-portal" class="nav-tab" role="tab" aria-selected="false" data-view="portal">
+        พอร์ทัลผู้กำกับและนักเรียน
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+    <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+    <section id="view-overview" class="view-panel active" aria-labelledby="mainHeading">
+      <div class="hero-banner">
+        <div class="hero-kicker">กองลูกเสือโรงเรียนบางสวรรค์วิทยาคม • คติพจน์ “มองไกล” (Look Wide)</div>
+        <h1 id="mainHeading">ระบบสารสนเทศกิจกรรมลูกเสือ–เนตรนารี สามัญรุ่นใหญ่</h1>
+        <p class="hero-desc">
+          ศูนย์กลางข้อมูลหลักสูตร เกณฑ์การประเมิน และช่องทางเชื่อมต่อระบบเช็คชื่อ–ประเมินผลบนคลาวด์
+          เข้าใช้งานได้ทุกเบราว์เซอร์ทุกอุปกรณ์โดยไม่ติดปัญหาสลับบัญชี Google
+        </p>
+        <div class="hero-actions">
+          <button id="heroSyllabusBtn" class="btn btn-gold" type="button" data-jump="syllabus">
+            ดูแผนการสอน 20 สัปดาห์
+          </button>
+          <button id="heroCriteriaBtn" class="btn btn-ghost-light" type="button" data-jump="criteria">
+            ตรวจสอบเกณฑ์ผ่าน (ผ/มผ)
+          </button>
+        </div>
+      </div>
+
+      <div class="metrics-grid" aria-label="สรุปโครงสร้างกิจกรรม">
+        <div class="metric-card">
+          <div class="metric-label">ระดับชั้นที่รองรับ</div>
+          <div class="metric-value">ม.1 – ม.3</div>
+          <div class="metric-note">ลูกเสือ–เนตรนารี สามัญรุ่นใหญ่</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">โครงสร้างระดับ ม.1</div>
+          <div class="metric-value">6 กอง / 42 หมู่</div>
+          <div class="metric-note">ลูกเสือ 3 กอง • เนตรนารี 3 กอง</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">เกณฑ์ผ่านเวลาเรียน</div>
+          <div class="metric-value">≥ 80%</div>
+          <div class="metric-note">อย่างน้อย 16 จาก 20 สัปดาห์</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">กิจกรรมค่ายพักแรม ม.1</div>
+          <div class="metric-value">ก.พ. 2570</div>
+          <div class="metric-note">หลักสูตรวิชาลูกเสือตรี</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">โครงสร้างการจัดกิจกรรมลูกเสือ–เนตรนารี</h2>
+            <span class="card-meta">ภาคเรียนที่ 2/2569</span>
+          </div>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-key">สถานศึกษา</span>
+              <span class="info-val">โรงเรียนบางสวรรค์วิทยาคม (สพม.สุราษฎร์ธานี ชุมพร)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">ระดับชั้น ม.1</span>
+              <span class="info-val">วิชาลูกเสือตรี (6 กอง: ลูกเสือ 3 กอง, เนตรนารี 3 กอง)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">ระดับชั้น ม.2</span>
+              <span class="info-val">วิชาลูกเสือโท (6 กอง: ลูกเสือ 3 กอง, เนตรนารี 3 กอง)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">ระดับชั้น ม.3</span>
+              <span class="info-val">วิชาลูกเสือเอก (7 กอง: ลูกเสือ 3 กอง, เนตรนารี 4 กอง)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">เวลาเรียนตามหลักสูตร</span>
+              <span class="info-val">1 ชั่วโมง / สัปดาห์ (รวม 20 ชั่วโมง / ภาคเรียน)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">การตัดสินผลการเรียน</span>
+              <span class="info-val">ผ่าน (ผ) / ไม่ผ่าน (มผ.)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">สถานะการเชื่อมต่อคลาวด์</h2>
+            <button id="refreshCloudBtn" class="btn btn-outline" type="button" style="padding: 5px 12px; font-size: 0.84rem;">
+              ตรวจสอบใหม่
+            </button>
+          </div>
+          <div id="cloudStatusList" class="info-list">
+            <div class="info-row">
+              <span class="info-key">สถานะคลาวด์</span>
+              <span class="info-val">กำลังตรวจสอบการเชื่อมต่อ...</span>
+            </div>
+          </div>
+
+          <form id="apiConnectForm" class="api-form">
+            <label class="field-label" for="gasApiUrlInput">
+              ทดสอบเชื่อมลิงก์ Web App (`/exec`) ของ Apps Script
+            </label>
+            <div class="input-group">
+              <input
+                id="gasApiUrlInput"
+                class="text-input"
+                type="url"
+                placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                autocomplete="off"
+              />
+              <button id="connectApiBtn" class="btn btn-primary" type="submit">
+                เชื่อมต่อ
+              </button>
+            </div>
+            <p class="helper-text">
+              ใช้เชื่อมต่อแบบ Universal Transport (`credentials: omit`) เพื่อทดสอบการทำงานข้ามเบราว์เซอร์ได้ทันที
+              โดยไม่เก็บข้อมูลลับหรือข้อมูลส่วนบุคคลไว้ในฝั่งหน้าเว็บสาธารณะ
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SYLLABUS ==================== -->
+    <section id="view-syllabus" class="view-panel" aria-labelledby="syllabusHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="syllabusHeading">โครงการสอนลูกเสือสามัญรุ่นใหญ่ ม.1 (หลักสูตรวิชาลูกเสือตรี 20 สัปดาห์)</h2>
+          <p class="section-sub">ภาคเรียนที่ 2 ปีการศึกษา 2569 — ค้นหาหรือกรองตามหมวดทักษะได้ทันที</p>
+        </div>
+        <span id="syllabusCount" class="card-meta">แสดง 20 จาก 20 สัปดาห์</span>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip-btn active" type="button" data-cat="all">ทั้งหมด (20)</button>
+        <button class="chip-btn" type="button" data-cat="foundation">พื้นฐาน &amp; พิธีการ</button>
+        <button class="chip-btn" type="button" data-cat="drill">ระเบียบแถว &amp; ไม้ง่าม</button>
+        <button class="chip-btn" type="button" data-cat="knots">เงื่อนเชือก</button>
+        <button class="chip-btn" type="button" data-cat="firstaid">ปฐมพยาบาล</button>
+        <button class="chip-btn" type="button" data-cat="eval">วัดผล &amp; สอบ</button>
+
+        <div class="search-wrap">
+          <input
+            id="syllabusSearch"
+            class="text-input"
+            type="search"
+            placeholder="ค้นหา เช่น เงื่อน, ไม้ง่าม, กลางภาค..."
+            aria-label="ค้นหาหัวข้อในแผนการสอน"
+            style="width: 100%;"
+          />
+        </div>
+      </div>
+
+      <div id="syllabusList" class="syllabus-list"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: CRITERIA & CALCULATOR ==================== -->
+    <section id="view-criteria" class="view-panel" aria-labelledby="criteriaHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="criteriaHeading">เกณฑ์การประเมินกิจกรรมพัฒนาผู้เรียน (ผ / มผ.)</h2>
+          <p class="section-sub">นักเรียนต้องผ่านครบทั้งเกณฑ์เวลาเรียนไม่น้อยกว่า 80% และฐานทักษะสำคัญตามหลักสูตร</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">เครื่องคำนวณเกณฑ์เวลาเรียน (20 สัปดาห์)</h3>
+            <span class="card-meta">เกณฑ์ผ่าน ≥ 80%</span>
+          </div>
+
+          <label class="field-label" for="absentRange">
+            จำลองจำนวนครั้งที่ขาดเรียน: <strong id="absentCountVal">0 ครั้ง</strong>
+          </label>
+          <div class="range-wrap">
+            <input id="absentRange" type="range" min="0" max="20" step="1" value="0" />
+          </div>
+
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-key">จำนวนครั้งที่เข้าเรียน</span>
+              <span id="presentCountVal" class="info-val">20 / 20 ครั้ง</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">เกณฑ์ขั้นต่ำที่กำหนด</span>
+              <span class="info-val">16 ครั้ง (ขาดได้ไม่เกิน 4 ครั้ง)</span>
+            </div>
+          </div>
+
+          <div id="calcResultBox" class="calc-result" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">ทักษะสำคัญที่ต้องผ่านการประเมิน (ลูกเสือตรี ม.1)</h3>
+            <span class="card-meta">6 องค์ประกอบหลัก</span>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item">
+              <span class="skill-week">สัปดาห์ 3</span>
+              <div>
+                <h4>คำปฏิญาณ 3 ข้อ และกฎ 10 ข้อ</h4>
+                <p>สอบท่องและอธิบายความหมาย รวมถึงการนำไปประยุกต์ใช้ในชีวิตจริง</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-week">สัปดาห์ 5–7</span>
+              <div>
+                <h4>ระเบียบแถวมือเปล่าและท่าอาวุธไม้ง่าม</h4>
+                <p>ท่าบุคคลมือเปล่า สัญญาณมือ–นกหวีด ท่าเรียบอาวุธ แบกอาวุธ และวันทยาวุธ</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-week">สัปดาห์ 10–11</span>
+              <div>
+                <h4>ประเมินกลางภาค &amp; พิธีเข้าประจำกอง</h4>
+                <p>สอบทฤษฎี–ปฏิบัติกลางภาค และผ่านพิธีเข้าประจำกองลูกเสือสามัญรุ่นใหญ่</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-week">สัปดาห์ 13–15</span>
+              <div>
+                <h4>เงื่อนเชือกพื้นฐาน 7 ชนิด</h4>
+                <p>พิรอด, ขัดสมาธิ, ผูกร่น, ผูกรั้ง, ตะกรุดเบ็ด, ผูกซุง และบ่วงสายธนู</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-week">สัปดาห์ 16–18</span>
+              <div>
+                <h4>การปฐมพยาบาลและการเคลื่อนย้ายผู้บาดเจ็บ</h4>
+                <p>ทำบาดแผลเบื้องต้น การใช้ผ้าสามเหลี่ยม (Arm Sling) และท่าเคลื่อนย้ายผู้บาดเจ็บ</p>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-week">สัปดาห์ 19–20</span>
+              <div>
+                <h4>สมุดบันทึกกิจกรรม สอบปลายภาค &amp; ค่ายพักแรม</h4>
+                <p>ส่งสมุดบันทึกกิจกรรมครบถ้วน ผ่านประเมินปลายภาค และเข้าร่วมค่ายพักแรม</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PORTAL ==================== -->
+    <section id="view-portal" class="view-panel" aria-labelledby="portalHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="portalHeading">พอร์ทัลระบบออนไลน์ (เชื่อมต่อ Apps Script Backend)</h2>
+          <p class="section-sub">โครงสร้างหน้าเว็บพร้อมเปิดใช้งานโมดูลเช็คชื่อ ประเมินผล และค่ายพักแรมทันทีที่นำเข้าฐานข้อมูลกลาง</p>
+        </div>
+      </div>
+
+      <div class="portal-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">สำหรับผู้กำกับและรองผู้กำกับกอง</h3>
+            <span class="card-meta">พร้อมเปิดใช้งานเฟสถัดไป</span>
+          </div>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-key">เช็คชื่อรายกอง/หมู่</span>
+              <span class="info-val">บันทึกเวลาเรียน 20 สัปดาห์ผ่านมือถือ</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">บันทึกคะแนนทักษะ</span>
+              <span class="info-val">คำนวณ % เวลาเรียนและตัดสิน ผ/มผ อัตโนมัติ</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">พิมพ์แบบบันทึกผล</span>
+              <span class="info-val">ออกรายงาน 42 หมู่และใบสรุปลงนาม 5 ระดับ</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">ค่ายพักแรม &amp; พัสดุ</span>
+              <span class="info-val">เช็กยอดเข้าค่าย ใบยินยอม และทะเบียนเบิก-คืนพัสดุ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">สำหรับลูกเสือ–เนตรนารี และผู้ปกครอง</h3>
+            <span class="card-meta">พร้อมเปิดใช้งานเฟสถัดไป</span>
+          </div>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-key">ตรวจสอบกองและหมู่</span>
+              <span class="info-val">ค้นหาด้วยรหัสนักเรียน (ยืนยันตัวตนฝั่งเซิร์ฟเวอร์)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">ติดตามเวลาเรียน</span>
+              <span class="info-val">ดูจำนวนครั้งที่มาเรียนและสถานะเกณฑ์ ≥ 80%</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">ตรวจผลทักษะลูกเสือตรี</span>
+              <span class="info-val">เช็กความคืบหน้าฐานเงื่อนเชือก ปฐมพยาบาล ระเบียบแถว</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">การเข้าถึงทุกอุปกรณ์</span>
+              <span class="info-val">เปิดได้ใน Safari, Chrome, LINE โดยไม่ติดปัญหาสลับบัญชี</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdpa-box">
+        <strong>มาตรการคุ้มครองข้อมูลส่วนบุคคล (PDPA)</strong>
+        หน้าเว็บสาธารณะนี้ (GitHub Pages) เก็บเฉพาะโค้ดแสดงผลและข้อมูลหลักสูตรสาธารณะเท่านั้น
+        ไม่มีรายชื่อนักเรียน รหัสนักเรียน เฉลย รหัสผ่าน หรือ Token ใด ๆ อยู่ใน Repository นี้
+        ข้อมูลส่วนบุคคลทั้งหมดถูกจัดเก็บไว้ใน Google Sheet แบบจำกัดสิทธิ์ (Restricted) และสื่อสารผ่าน Private Backend บน Google Apps Script เท่านั้น
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>กองลูกเสือโรงเรียนบางสวรรค์วิทยาคม • ภาคเรียนที่ 2 ปีการศึกษา 2569</span>
+      <span>สถาปัตยกรรม 100% Cloud (GitHub Pages + Google Apps Script + Google Sheets)</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
